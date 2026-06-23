@@ -31,6 +31,11 @@ def test_self_healing_login_button():
         print("\n[TEST EXECUTION] Attempting to interact with the login system...")
         
         # The Action: This will succeed in V1, and trigger the healer in V2
+        # driver.click(
+        #     locator_id="login_submit_button", 
+        #     selector="#login-btn", 
+        #     timeout=2000
+        # )
         driver.click(
             locator_id="login_submit_button", 
             selector="#login-btn", 
