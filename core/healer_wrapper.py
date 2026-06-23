@@ -3,11 +3,13 @@ from playwright.sync_api import Page, TimeoutError as PlaywrightTimeoutError
 from db.database_manager import BaselineDB
 import inspect
 from core.git_patcher import AutoPatcher
+from core.telemetry import MetricsLogger
 
 class SelfHealingDriver:
     def __init__(self, page: Page, db: BaselineDB):
         self.page = page
         self.db = db
+        self.logger = MetricsLogger()  # Initialize the logger
 
     def _extract_dom_metadata(self, selector: str) -> dict:
         """Executes lightweight JS to grab AST data for the baseline."""
@@ -70,6 +72,9 @@ class SelfHealingDriver:
     def _initiate_healing_process(self, locator_id: str, old_selector: str, baseline_data: dict, **kwargs):
         print(f"--> [HEALER] Target Last Known Location: X:{baseline_data['pos_x']}, Y:{baseline_data['pos_y']}")
         print("--> [HEALER] Transitioning to Sub-Tree Pruning Phase...")
+
+        # START THE CLOCK
+        start_time = time.perf_counter()
         
         # JS injected directly into the browser to prune via layout engine
         pruning_script = """(baseline) => {
@@ -119,6 +124,11 @@ class SelfHealingDriver:
         from core.ast_parser import HeuristicEngine
         engine = HeuristicEngine(baseline_data)
         best_match = engine.evaluate(candidates)
+
+
+        # STOP THE CLOCK
+        end_time = time.perf_counter()
+        execution_time_ms = (end_time - start_time) * 1000
         
         # if best_match:
         #     print(f"[HEALED] Match found! Score: {best_match['score']:.2f}. New Selector: {best_match['suggested_selector']}")
@@ -127,7 +137,16 @@ class SelfHealingDriver:
         # else:
         #     raise Exception(f"Self-Healing Failed. No candidate scored > 85% for '{locator_id}'.")
         if best_match:
-            print(f"[HEALED] Match found! Score: {best_match['score']:.2f}. New Selector: {best_match['suggested_selector']}")
+            print(f"[HEALED] Match found! Score: {best_match['score']:.2f}. New Selector: {best_match['suggested_selector']}. Time: {execution_time_ms:.2f}ms")
+            
+            # Log the telemetry data for your research
+            self.logger.log_event(
+                locator_id=locator_id,
+                old_selector=old_selector,
+                new_selector=best_match['suggested_selector'],
+                score=best_match['score'],
+                exec_time_ms=execution_time_ms
+            )
             
             # Execute the action to keep the test moving
             self.page.locator(best_match['suggested_selector']).first.click(timeout=3000, **kwargs)

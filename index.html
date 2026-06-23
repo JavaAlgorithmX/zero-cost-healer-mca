@@ -2,64 +2,43 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mock Application - V1</title>
+    <title>Enterprise HR Portal - V1</title>
     <style>
-        body { 
-            font-family: Arial, sans-serif; 
-            padding: 50px; 
-            background-color: #f4f4f9;
-        }
-        #login-form {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            max-width: 300px;
-        }
-        input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        button:hover {
-            background-color: #0056b3;
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #e9ecef; padding: 40px; }
+        .portal-container { background: white; padding: 30px; border-radius: 8px; width: 400px; margin: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        input[type="text"], select { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box; }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin-top: 20px; margin-bottom: 20px; }
+        .btn-primary { background: #28a745; color: white; border: none; padding: 12px 20px; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold; }
+        .btn-primary:hover { background: #218838; }
     </style>
 </head>
-<!-- <body>
-
-    <div id="login-form">
-        <h2>System Login</h2>
-        <input type="text" id="username" placeholder="Username" />
-        <input type="password" id="password" placeholder="Password" />
-        
-        <button id="login-btn" style="margin-top: 10px;">Secure Login</button>
-    </div>
-
-</body> -->
 <body>
-    <div id="login-form">
-        <h2>System Login</h2>
-        <input type="text" id="username" placeholder="Username" />
-        <input type="password" id="password" placeholder="Password" />
+    <div class="portal-container">
+        <h2>New Employee Onboarding</h2>
+        <p style="color: #6c757d; font-size: 14px;">Please complete all steps to register the employee.</p>
         
-        <div class="auth-action-wrapper" style="padding-top: 5px; border-top: 1px solid #eee;">
-            <button id="auth-submit-btn" style="margin-top: 15px;">Secure Login</button>
+        <div class="form-group">
+            <label for="emp-name">Full Name</label>
+            <input type="text" id="emp-name" placeholder="e.g., Jane Doe" />
         </div>
+
+        <div class="form-group">
+            <label for="emp-dept">Department</label>
+            <select id="emp-dept">
+                <option value="engineering">Engineering</option>
+                <option value="marketing">Marketing</option>
+                <option value="hr">Human Resources</option>
+            </select>
+        </div>
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="bg-check" />
+            <label for="bg-check" style="margin: 0; font-weight: normal;">Background check cleared</label>
+        </div>
+
+        <button id="save-employee-btn" class="btn-primary">Register Employee</button>
     </div>
 </body>
 </html>
