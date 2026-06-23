@@ -17,7 +17,8 @@ def test_self_healing_login_button():
 
     with sync_playwright() as p:
         # Launch browser. Tip: Set headless=False to visually watch the healing happen!
-        browser = p.chromium.launch(headless=True)
+        # browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(headless=False, slow_mo=500)
         page = browser.new_page()
         
         # Navigate to the local mock application
