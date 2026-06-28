@@ -1,2 +1,3 @@
 Timestamp,Locator_ID,Original_Selector,Healed_Selector,Heuristic_Score,Execution_Time_ms
 2026-06-23 16:45:42,onboarding_submit_action,#save-employee-btn,#cancel-btn,0.8596,15.86
+2026-06-28 14:14:47,onboarding_submit_action,#save-employee-btn,#submit-record-action,0.7745,15.86
