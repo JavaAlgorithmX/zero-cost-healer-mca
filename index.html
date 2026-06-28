@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -39,6 +39,106 @@
         </div>
 
         <button id="save-employee-btn" class="btn-primary">Register Employee</button>
+    </div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enterprise HR Portal - V2 (Mutated)</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #e9ecef; 
+            padding: 40px; 
+        }
+        .portal-container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            width: 400px; 
+            margin: auto; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+        }
+        .form-group { 
+            margin-bottom: 15px; 
+        }
+        label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: bold; 
+            font-size: 14px; 
+        }
+        input[type="text"], select { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ced4da; 
+            border-radius: 4px; 
+            box-sizing: border-box; 
+        }
+        .checkbox-group { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            margin-top: 20px; 
+            margin-bottom: 20px; 
+        }
+        /* Styling for the new mutated footer */
+        .action-footer button {
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            width: 48%;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+            width: 48%;
+        }
+    </style>
+</head>
+<body>
+    <div class="portal-container">
+        <h2>New Employee Onboarding</h2>
+        <p style="color: #6c757d; font-size: 14px;">Please complete all steps to register the employee.</p>
+        
+        <div class="form-group">
+            <label for="emp-name">Full Name</label>
+            <input type="text" id="emp-name" placeholder="e.g., Jane Doe" />
+        </div>
+
+        <div class="form-group">
+            <label for="emp-dept">Department</label>
+            <select id="emp-dept">
+                <option value="engineering">Engineering</option>
+                <option value="marketing">Marketing</option>
+                <option value="hr">Human Resources</option>
+            </select>
+        </div>
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="bg-check" />
+            <label for="bg-check" style="margin: 0; font-weight: normal;">Background check cleared</label>
+        </div>
+
+        <hr style="margin-top: 25px; border-top: 1px solid #ddd;">
+        <div class="action-footer" style="display: flex; justify-content: space-between; margin-top: 15px;">
+            
+            <button id="cancel-btn" class="btn-danger">Cancel</button>
+            
+            <button id="submit-record-action" class="btn-success">Register Employee</button>
+            
+        </div>
     </div>
 </body>
 </html>
